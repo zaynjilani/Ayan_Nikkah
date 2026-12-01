@@ -102,9 +102,45 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .card .mono{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,5vw,1.7rem);color:var(--gold)}
 .card .tiny{font-size:.5rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 
+/* ---------- Full-screen envelope (mobile) ---------- */
+@media (max-width:600px){
+  .hero{padding:0}
+  .hero-text{position:absolute;top:calc(9svh + env(safe-area-inset-top,0px));left:0;margin:0;max-width:none}
+  .stage{--w:100vw;width:100vw;height:100svh;filter:none}
+  .is-done .stage{transform:none}
+  .card{left:8%;width:84%;top:14%;height:62%}
+  .card .mono{font-size:2.4rem}
+  .card .tiny{font-size:.62rem}
+  .seal{width:78px;height:78px;margin:-39px 0 0 -39px}
+}
+.is-done .card{opacity:0;transition:opacity .8s var(--ease)}
+
+/* ---------- Ribbon screen (full screen, opens after the seal is tapped) ---------- */
+.rib{position:fixed;inset:0;z-index:60;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s var(--ease),visibility 0s linear .7s}
+.rib.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s var(--ease)}
+.rib .half{position:absolute;left:0;width:100%;height:50%;background:linear-gradient(180deg,var(--cream),var(--champagne));background-size:100% 200%;
+  transition:transform 1.3s var(--ease) .6s;display:flex;flex-direction:column;align-items:center}
+.rib .t{top:0;justify-content:flex-end;padding-bottom:56px;background-position:top}
+.rib .b{bottom:0;justify-content:flex-start;padding-top:56px;background-position:bottom}
+.rib .half::before{content:"";position:absolute;inset:14px;border:1px solid rgba(196,164,104,.55)}
+.rib .t::before{border-bottom:0}.rib .b::before{border-top:0}
+.rib .mono{font-family:var(--serif);font-style:italic;font-size:3rem;color:var(--gold)}
+.rib .tiny{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rib .b .tiny{margin:0}
+.rib.open .t{transform:translateY(-101%)}
+.rib.open .b{transform:translateY(101%)}
+.band{position:absolute;top:50%;width:50%;height:46px;margin-top:-23px;z-index:3;
+  background:linear-gradient(180deg,#e2cf9f,var(--gold) 45%,#a98a4f);box-shadow:0 4px 10px rgba(100,75,30,.3);transition:transform 1s var(--ease)}
+.band::after{content:"";position:absolute;left:0;right:0;top:7px;bottom:7px;border:1px dashed rgba(255,250,235,.6);border-left:0;border-right:0}
+.band.l{left:0}.band.r{right:0}
+.rib.open .band.l{transform:translateX(-105%)}
+.rib.open .band.r{transform:translateX(105%)}
+.bow{position:absolute;left:50%;top:50%;z-index:4;width:150px;height:112px;margin:-56px 0 0 -75px;filter:drop-shadow(0 6px 8px rgba(100,75,30,.35));
+  transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.rib.open .bow{transform:scale(1.6) rotate(12deg);opacity:0}
 
 /* ---------- Music button ---------- */
-.music{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:20;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);
+.music{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:70;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);
   background:rgba(255,253,249,.88);color:var(--gold);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .8s}
 .music.show{opacity:1;pointer-events:auto}
 .music.off::after{content:"";position:absolute;width:24px;height:1.5px;background:var(--gold);transform:rotate(-45deg)}
@@ -219,7 +255,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.5A3.5 3.5 0 1 0 11 17.7V7h7V3z"/></svg>
   </button>
 
-  <!-- 1. HERO — envelope opener -->
+  <!-- 1. HERO — full-screen envelope opener -->
   <header class="hero" id="top" ng-class="{'is-breaking': vm.breaking, 'is-done': vm.opened}">
     <div class="hero-text">
       <div class="t-hint">
@@ -248,6 +284,23 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </header>
+
+  <!-- 1b. RIBBON SCREEN — full screen, opens after the seal is tapped -->
+  <div class="rib" ng-class="{show: vm.ribbon, open: vm.ribbonOpen}" aria-hidden="true">
+    <div class="half t">
+      <span class="tiny">Nikkah</span>
+      <span class="mono">{{vm.cfg.groom[0]}} &amp; {{vm.cfg.bride[0]}}</span>
+    </div>
+    <div class="half b"><span class="tiny">Invitation</span></div>
+    <div class="band l"></div><div class="band r"></div>
+    <svg class="bow" viewBox="0 0 120 90">
+      <g fill="#c4a468" stroke="#a98a4f" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M54 50 L34 88 L52 80 L60 90 L62 52Z"/><path d="M66 50 L86 88 L68 80 L60 90 L58 52Z"/>
+        <path d="M60 45C30 0 0 10 8 40C14 62 40 56 60 45Z"/><path d="M60 45C90 0 120 10 112 40C106 62 80 56 60 45Z"/>
+        <circle cx="60" cy="45" r="9" fill="#e2cf9f"/>
+      </g>
+    </svg>
+  </div>
 
   <main ng-if="vm.opened" class="paper-bg"><div class="paper">
 
@@ -375,7 +428,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       vm.cfg = INVITE;
       vm.dateObj = new Date(INVITE.date);
       vm.mapUrl = 'https://maps.app.goo.gl/bHdme7EwyujDdWqb7';
-      vm.breaking = vm.flapOpen = vm.cardOut = vm.opened = false;
+      vm.breaking = vm.flapOpen = vm.cardOut = vm.opened = vm.ribbon = vm.ribbonOpen = false;
       vm.left = { d: '00', h: '00', m: '00', s: '00' };
       vm.music = Music;
       vm.photos = INVITE.photos; vm.slide = 0; vm.revealed = false;
@@ -386,14 +439,18 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       vm.go = function (n) { vm.slide = (vm.slide + n + vm.photos.length) % vm.photos.length; resetAuto(); };
       resetAuto();
 
-      // Seal breaks -> flap folds up -> card slides out -> welcome + arrow appear
+      // Seal breaks -> flap opens -> card slides out -> full-screen ribbon scene
+      // -> ribbon slides apart -> page continues (welcome + arrow appear)
       vm.open = function () {
         if (vm.breaking) return;
         vm.breaking = true;
         Music.start();   // must run inside the tap so browsers allow audio
         $timeout(function () { vm.flapOpen = true; }, 550);
         $timeout(function () { vm.cardOut = true; }, 1500);
-        $timeout(function () { vm.opened = true; }, 2800);
+        $timeout(function () { vm.ribbon = true; }, 2700);      // ribbon screen appears
+        $timeout(function () { vm.ribbonOpen = true; }, 3700);  // ribbon slides apart, halves part
+        $timeout(function () { vm.opened = true; }, 4600);      // page continues as before
+        $timeout(function () { vm.ribbon = false; }, 6000);
       };
 
       vm.scrollTo = function (id) {
