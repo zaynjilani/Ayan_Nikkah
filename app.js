@@ -8,7 +8,7 @@
     bride: 'Ghazal',
     // Couple photos (groom + bride together). Leave src '' for placeholders; use data: URIs on hosted pages.
     photos: [
-      { src: '', caption: 'Where it began',   bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
+      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/WhatsApp%20Image%202026-12-01%20at%209.31.11%20PM.jpeg', caption: 'Where it began',   bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
       { src: '', caption: 'Our promise',      bg: '#efe2cb', a: '#cdb184', b: '#ddb5aa' },
       { src: '', caption: 'Forever begins',   bg: '#f3ece0', a: '#d4bb8c', b: '#e9cbc2' }
     ],
