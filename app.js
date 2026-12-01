@@ -8,9 +8,9 @@
     bride: 'Ghazal',
     // Couple photos (groom + bride together). Leave src '' for placeholders; use data: URIs on hosted pages.
     photos: [
-      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/WhatsApp%20Image%202026-12-01%20at%209.31.11%20PM.jpeg', caption: 'Where it began',   bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
-      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/WhatsApp%20Image%202026-12-01%20at%209.33.58%20PM.jpeg', caption: 'Our promise',      bg: '#efe2cb', a: '#cdb184', b: '#ddb5aa' },
-      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/WhatsApp%20Image%202026-12-01%20at%209.33.59%20PM.jpeg', caption: 'Forever begins',   bg: '#f3ece0', a: '#d4bb8c', b: '#e9cbc2' }
+      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_gv42jlgv42jlgv42.jpg', caption: 'Where it began',   bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
+      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_l6m42el6m42el6m4.jpg', caption: 'Our promise',      bg: '#efe2cb', a: '#cdb184', b: '#ddb5aa' },
+      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_vdfh6dvdfh6dvdfh.jpg', caption: 'Forever begins',   bg: '#f3ece0', a: '#d4bb8c', b: '#e9cbc2' }
     ],
     song: '',                     // optional: data: URI of an mp3. Empty = built-in soft synthesized melody
     date: '2026-12-22T16:00:00+05:00',
