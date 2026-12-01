@@ -49,6 +49,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .hero-text h1{font-size:clamp(2.2rem,8vw,3.4rem);font-style:italic;font-weight:400}
 .hero-text .hint{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted)}
 .t-welcome{opacity:0;transform:translateY(16px)}
+/* Hide only the front-cover title and tap instruction; keep the welcome message visible */
+.hero-text{transition:opacity .6s var(--ease)}
+.is-breaking .t-hint{opacity:0;transform:translateY(-12px);pointer-events:none}
 .is-done .t-welcome{opacity:1;transform:none;transition-delay:.3s}
 .is-done .t-hint{opacity:0;transform:translateY(-12px)}
 
