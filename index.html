@@ -275,6 +275,11 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       <div class="env-back"></div>
       <div class="card" aria-hidden="true">
         <span class="tiny">Nikkah</span>
+            <div class="card-img">
+          <img ng-if="vm.cfg.cardImage" ng-src="{{vm.cfg.cardImage}}" alt="">
+          <!-- Placeholder ornament shown until cfg.cardImage (your PNG) is set -->
+          <svg ng-if="!vm.cfg.cardImage" viewBox="0 0 60 60"><path d="M40 8a22 22 0 1 0 0 44 18 18 0 1 1 0-44z" fill="#c4a468"/><path d="M45 21l2.2 4.8 5.2.6-3.9 3.5 1.1 5.1-4.6-2.6-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.6z" fill="#c4a468"/></svg>
+        </div>
         <span class="mono">{{vm.cfg.groom[0]}} &amp; {{vm.cfg.bride[0]}}</span>
         <span class="tiny">Invitation</span>
       </div>
@@ -412,6 +417,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
   .constant('INVITE', {
     groom: 'Ayan',
     bride: 'Ghazaal',
+     cardImage: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_uolct6uolct6uolc.jpg',
     // Couple photos (groom + bride together). Leave src '' for placeholders; use data: URIs on hosted pages.
      photos: [
       { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_gv42jlgv42jlgv42.jpg', caption: 'Little Ghazal',   bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
@@ -419,7 +425,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_vdfh6dvdfh6dvdfh.jpg', caption: 'Little Ayan',   bg: '#f3ece0', a: '#d4bb8c', b: '#e9cbc2' }
     ],
     song: 'WhatsApp%20Audio%202026-12-01%20at%2010.54.19%20PM.mp3.mpeg',                     // optional: data: URI of an mp3. Empty = built-in soft synthesized melody
-    date: '2026-12-22T16:00:00+05:00',
+    date: '2026-12-22T16:00:00+09:00',
     venue: 'ZA Grand Palace',
     address: 'Murad Memon Goth Gadap Town, Karachi, Pakistan'
   })
