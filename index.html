@@ -167,6 +167,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .count.on{opacity:1;transform:none}
 .date h2.script{font-size:clamp(2.2rem,8vw,3rem)}
 
+/* ---------- Story page (typewriter) ---------- */
+.story{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+.story-img{width:min(280px,70%);height:min(280px,36svh);display:grid;place-items:center}
+.story-img>*{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.story-text{font-size:clamp(2.1rem,9vw,3.2rem);line-height:1.35;white-space:pre-line;max-width:520px;min-height:4em}
+.story-text .ghost{visibility:hidden}
+.story-text .typed::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:3px;background:var(--gold);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+.story-text.done .typed::after{display:none}
+@keyframes blink{50%{opacity:0}}
+
 /* Scroll arrow */
 .scroll-cue{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
   background:rgba(255,253,249,.7);color:var(--gold);cursor:pointer;display:grid;place-items:center;z-index:3;
@@ -265,12 +275,22 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
       <button class="seal" ng-click="vm.open()" aria-label="Open the invitation"><span>&amp;</span></button>
     </div>
 
-    <button class="scroll-cue" ng-click="vm.scrollTo('invite')" aria-label="Scroll down">
+    <button class="scroll-cue" ng-click="vm.scrollTo('story')" aria-label="Scroll down">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </header>
 
   <main ng-if="vm.opened" class="paper-bg"><div class="paper">
+
+    <!-- 1c. STORY PAGE — picture + typewriter text -->
+    <section class="story" id="story">
+      <div class="story-img reveal" reveal>
+        <img ng-if="vm.cfg.storyImage" ng-src="{{vm.cfg.storyImage}}" alt="">
+        <!-- Placeholder shown until cfg.storyImage (your PNG) is set -->
+        <svg ng-if="!vm.cfg.storyImage" viewBox="0 0 70 50" fill="none" stroke="#c4a468" stroke-width="2.6" aria-hidden="true"><circle cx="26" cy="28" r="15"/><circle cx="44" cy="28" r="15"/><path d="M26 7l-4-5h8z" fill="#c4a468" stroke="none"/></svg>
+      </div>
+      <p class="story-text script" typewriter="vm.cfg.storyText"></p>
+    </section>
 
     <!-- 2. INVITATION & COUPLE -->
     <section class="invite" id="invite">
@@ -367,7 +387,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
 
 <!-- =====================================================
      app.js
-     ====================================================== -->
+     ===================================================== -->
 <script>
 (function () {
   'use strict';
@@ -379,13 +399,16 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
     bride: 'Ghazaal',
     // Picture shown inside the envelope card (PNG works best, transparent background)
     cardImage: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_uolct6uolct6uolc.jpg',
+    // New page after the welcome screen: picture + text that is typed out letter by letter
+    storyImage: 'hands.jpg',                                   // your PNG for this page (empty = gold rings placeholder)
+    storyText: 'It’s finally happening….\nwe said yes to forever',
     photos: [
-      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_gv42jlgv42jlgv42.jpg', caption: 'Little Ghazaal', bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
+      { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_gv42jlgv42jlgv42.jpg', caption: 'Little Ghazal', bg: '#f6e6e1', a: '#d9c49b', b: '#e5c3ba' },
       { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_l6m42el6m42el6m4.jpg', caption: 'Together',      bg: '#efe2cb', a: '#cdb184', b: '#ddb5aa' },
       { src: 'https://raw.githubusercontent.com/zaynjilani/Ayan_Nikkah/main/Gemini_Generated_Image_vdfh6dvdfh6dvdfh.jpg', caption: 'Little Ayan',   bg: '#f3ece0', a: '#d4bb8c', b: '#e9cbc2' }
     ],
-    song: 'WhatsApp%20Audio%202026-12-06%20at%2010.01.13%20PM.mp4',   // song file next to this page. Empty = built-in soft melody
-    date: '2026-12-22T16:00:00+01:00',                                     // +05:00 = Pakistan time
+    song: 'MMMM.mpeg',   // song file next to this page. Empty = built-in soft melody
+    date: '2026-12-22T16:00:00+05:00',                                     // +05:00 = Pakistan time
     venue: 'ZA Grand Palace',
     address: 'Murad Memon Goth Gadap Town, Karachi, Pakistan'
   })
@@ -417,7 +440,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
         $timeout(function () { vm.cardOut = true; }, 1500);
         $timeout(function () { vm.opened = true; }, 2800);      // card settles, welcome + arrow appear
         // bring the invitation into view if the guest has not scrolled yet
-        $timeout(function () { if (($window.pageYOffset || 0) < 40) vm.scrollTo('invite'); }, 5500);
+        $timeout(function () { if (($window.pageYOffset || 0) < 40) vm.scrollTo('story'); }, 5500);
       };
 
       vm.scrollTo = function (id) {
@@ -522,6 +545,36 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
         scope.$watch(attrs.scratch, function (v) { if (v) done = true; });
         setTimeout(paint, 120);
         $window.addEventListener('resize', function () { if (!done && !down) paint(); });
+      }
+    };
+  }])
+
+  /* ---- Directive: typewriter — writes the text from the first letter once it is on screen ---- */
+  .directive('typewriter', ['$window', function ($window) {
+    return {
+      restrict: 'A',
+      link: function (scope, el, attrs) {
+        var node = el[0], full = String(scope.$eval(attrs.typewriter) || ''), i = 0, started = false;
+        var typed = document.createElement('span'), ghost = document.createElement('span');
+        typed.className = 'typed'; ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true');
+        node.setAttribute('aria-label', full.replace(/\n/g, ' '));
+        node.appendChild(typed); node.appendChild(ghost);
+        ghost.textContent = full;           // invisible copy keeps the layout from jumping while typing
+        function type() {
+          typed.textContent = full.slice(0, i); ghost.textContent = full.slice(i);
+          if (i >= full.length) { node.classList.add('done'); return; }
+          var ch = full.charAt(i++);
+          setTimeout(type, /[.…\n]/.test(ch) ? 320 : /,/.test(ch) ? 220 : 85);
+        }
+        function start() { if (started) return; started = true; setTimeout(type, 500); }
+        function inView() { var r = node.getBoundingClientRect(); return r.top < $window.innerHeight * 0.75 && r.bottom > 0; }
+        var io = null;
+        if ('IntersectionObserver' in $window) {
+          io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { start(); io.disconnect(); } }); }, { threshold: 0.6 });
+          io.observe(node);
+        }
+        var poll = setInterval(function () { if (started) { clearInterval(poll); return; } if (!io || inView()) { start(); clearInterval(poll); } }, 400);
+        scope.$on('$destroy', function () { clearInterval(poll); if (io) io.disconnect(); });
       }
     };
   }])
