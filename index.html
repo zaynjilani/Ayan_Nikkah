@@ -112,17 +112,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .card-img{width:64%;height:46%;display:grid;place-items:center}
 .card-img>*{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
 
-/* ---------- Full-screen envelope (mobile) ---------- */
+/* ---------- Phones: whole envelope fits on screen (not zoomed) ---------- */
 @media (max-width:600px){
-  .hero{padding:0}
-  .hero-text{position:absolute;top:calc(9vh + env(safe-area-inset-top,0px));top:calc(9svh + env(safe-area-inset-top,0px));left:0;margin:0;max-width:none}
-  .stage{--w:100vw;width:100vw;height:100vh;height:100svh;filter:none}
-  .is-done .stage{transform:none;height:calc(100vh - 72px);height:calc(100svh - 72px)}
-  .card{left:8%;width:84%;top:14%;height:62%}
-  .card-zoom .card{transform:translateY(24%) scale(.82)}
-  .card .mono{font-size:2.4rem}
-  .card .tiny{font-size:.62rem}
-  .seal{width:78px;height:78px;margin:-39px 0 0 -39px}
+  .stage{--w:90vw}
+  .card .mono{font-size:1.9rem}
+  .card .tiny{font-size:.55rem}
+  .seal{width:70px;height:70px;margin:-35px 0 0 -35px}
 }
 
 /* ---------- Ribbon screen (full screen, opens after the seal is tapped) ---------- */
@@ -257,7 +252,7 @@ footer p{margin-top:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppe
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.5A3.5 3.5 0 1 0 11 17.7V7h7V3z"/></svg>
   </button>
 
-  <!-- 1. HERO — full-screen envelope opener -->
+  <!-- 1. HERO — envelope opener -->
   <header class="hero" id="top" ng-class="{'is-breaking': vm.breaking, 'is-done': vm.opened}">
     <div class="hero-text">
       <div class="t-hint">
